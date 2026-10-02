@@ -9,6 +9,9 @@ public class RelicInteraction : MonoBehaviour
     [Header("Interaction")]
     public float interactionDistance = 2f;
 
+    [Header("Relic Audio")]
+    public AudioClip relicAcquiredSound;
+    public float relicSoundVolume = 0.8f;
     private bool collected = false;
 
     public bool IsCollected()
@@ -41,7 +44,14 @@ public class RelicInteraction : MonoBehaviour
         collected = true;
 
         Debug.Log("RELIC ACQUIRED!");
-
+        if (relicAcquiredSound != null)
+        {
+            AudioSource.PlayClipAtPoint(
+                relicAcquiredSound,
+                transform.position,
+                relicSoundVolume
+            );
+        }
         // Hide the placeholder
         gameObject.SetActive(false);
     }
