@@ -184,4 +184,28 @@ public class PCPlayerController : MonoBehaviour
             Vector3.up * mouseX
         );
     }
+    void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        Rigidbody rb = hit.collider.attachedRigidbody;
+
+        if (rb == null)
+            return;
+
+        if (rb.isKinematic)
+            return;
+
+        Vector3 pushDirection = new Vector3(
+            hit.moveDirection.x,
+            0f,
+            hit.moveDirection.z
+        );
+
+        if (pushDirection.sqrMagnitude < 0.01f)
+            return;
+
+        rb.AddForce(
+            pushDirection.normalized * 2f,
+            ForceMode.Impulse
+        );
+    }
 }
