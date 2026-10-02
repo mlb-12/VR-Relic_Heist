@@ -10,6 +10,11 @@ public class DrawerInteraction : MonoBehaviour
     public float openSpeed = 2f;
     public float interactionDistance = 2f;
 
+    [Header("Drawer Audio")]
+    public AudioClip openSound;
+    public AudioClip closeSound;
+    public float soundVolume = 0.7f;
+
     private Vector3 closedPosition;
     private Vector3 openPosition;
 
@@ -36,7 +41,21 @@ public class DrawerInteraction : MonoBehaviour
 
     public void OpenDrawer()
     {
+        // Prevent opening an already open drawer
+        if (isOpen)
+            return;
+
         isOpen = true;
+
+        // Play open sound
+        if (openSound != null)
+        {
+            AudioSource.PlayClipAtPoint(
+                openSound,
+                transform.position,
+                soundVolume
+            );
+        }
 
         // Check if this drawer contains a relic
         RelicDrawer relicDrawer = GetComponent<RelicDrawer>();
@@ -51,7 +70,21 @@ public class DrawerInteraction : MonoBehaviour
 
     public void CloseDrawer()
     {
+        // Prevent closing an already closed drawer
+        if (!isOpen)
+            return;
+
         isOpen = false;
+
+        // Play close sound
+        if (closeSound != null)
+        {
+            AudioSource.PlayClipAtPoint(
+                closeSound,
+                transform.position,
+                soundVolume
+            );
+        }
 
         Debug.Log("CLOSED: " + gameObject.name);
     }

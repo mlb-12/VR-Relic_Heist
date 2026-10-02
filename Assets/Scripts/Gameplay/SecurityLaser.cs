@@ -18,7 +18,8 @@ public class SecurityLaser : MonoBehaviour
     public float timePenalty = 5f;
 
     [Header("Audio")]
-    public AudioSource hitAudio;
+    public AudioClip hitSound;
+    public float hitVolume = 0.7f;
 
     private GameTimer gameTimer;
     private bool playerInside = false;
@@ -84,40 +85,37 @@ public class SecurityLaser : MonoBehaviour
     }
 
     private void OnTriggerEnter(Collider other)
+{
+    if (!other.CompareTag("Player"))
+        return;
+
+    if (playerInside)
+        return;
+
+    playerInside = true;
+
+    if (gameTimer != null)
     {
-        if (!other.CompareTag("Player"))
-            return;
+        gameTimer.ReduceTime(timePenalty);
+    }
 
-        if (playerInside)
-            return;
+    if (hitSound != null)
+    {
+        Debug.Log("LASER HIT AUDIO PLAYING");
 
-        playerInside = true;
-
-        // Reduce timer
-        if (gameTimer != null)
-        {
-            gameTimer.ReduceTime(timePenalty);
-        }
-
-        // Play hit sound
-        if (hitAudio != null)
-        {
-            if (hitAudio.clip != null)
-            {
-                hitAudio.PlayOneShot(hitAudio.clip);
-            }
-            else
-            {
-                Debug.LogWarning(
-                    "Laser hit AudioSource has no AudioClip assigned!"
-                );
-            }
-        }
-
-        Debug.Log(
-            "LASER HIT! -" + timePenalty + " seconds"
+        AudioSource.PlayClipAtPoint(
+            hitSound,
+            transform.position,
+            hitVolume
         );
     }
+    else
+    {
+        Debug.LogWarning("HIT SOUND IS NOT ASSIGNED!");
+    }
+
+    Debug.Log("LASER HIT! -" + timePenalty + " seconds");
+}
 
     private void OnTriggerExit(Collider other)
     {

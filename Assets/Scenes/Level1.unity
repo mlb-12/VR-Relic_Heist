@@ -140,6 +140,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1001 &4903535
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2658,6 +2661,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1 &429349186 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4160145755057877493, guid: 16f915d1f07f10f4dad53e9e66e98afa, type: 3}
@@ -2679,6 +2685,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1001 &441980398
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3126,7 +3135,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &480465884
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3752,6 +3761,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1001 &580986144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4086,6 +4098,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1001 &645491071
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6120,6 +6135,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1001 &867935492
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7200,6 +7218,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 3
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1 &965530558
 GameObject:
   m_ObjectHideFlags: 0
@@ -7601,6 +7622,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1 &1053394107
 GameObject:
   m_ObjectHideFlags: 0
@@ -8071,6 +8095,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 3
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1 &1139993960
 GameObject:
   m_ObjectHideFlags: 0
@@ -9133,6 +9160,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1001 &1300095307
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9220,6 +9250,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1001 &1312745279
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9675,6 +9708,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1001 &1374938245
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10288,6 +10324,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1001 &1432401438
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10375,6 +10414,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1001 &1443901559
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10831,6 +10873,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!4 &1512424601 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2622575143709679633, guid: 8b2ed08f82f4cea41907e2cf2f8938c5, type: 3}
@@ -11226,7 +11271,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1537292779}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
@@ -12341,7 +12386,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4649372153920182415, guid: 964d019e82327ae41878ec0410f5d5e0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.82
+      value: -4.09
       objectReference: {fileID: 0}
     - target: {fileID: 4649372153920182415, guid: 964d019e82327ae41878ec0410f5d5e0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -12349,7 +12394,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4649372153920182415, guid: 964d019e82327ae41878ec0410f5d5e0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 51.7
+      value: 51.35
       objectReference: {fileID: 0}
     - target: {fileID: 4649372153920182415, guid: 964d019e82327ae41878ec0410f5d5e0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -13160,6 +13205,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!1 &1908163799 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5228127657636768576, guid: 16f915d1f07f10f4dad53e9e66e98afa, type: 3}
@@ -13181,6 +13229,9 @@ MonoBehaviour:
   openOffset: {x: 0, y: 0, z: 0.5}
   openSpeed: 2
   interactionDistance: 2
+  openSound: {fileID: 8300000, guid: 6d9dae5174062dc4ea5c11807a4cb50d, type: 3}
+  closeSound: {fileID: 8300000, guid: 97903146946701f40ac26a35989b8169, type: 3}
+  soundVolume: 0.7
 --- !u!4 &1908163805 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5310987945992461779, guid: 16f915d1f07f10f4dad53e9e66e98afa, type: 3}
@@ -14882,7 +14933,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2094767796
 RectTransform:
   m_ObjectHideFlags: 0
