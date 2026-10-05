@@ -8,6 +8,11 @@ public class ProximityDoor : MonoBehaviour
     public Transform doorTop;
     public Transform doorTop2;
 
+    [Header("Audio")]
+    public AudioSource doorAudioSource;
+    public AudioClip doorSlideSound;
+    public AudioClip doorLatchSound;
+
     [Header("Door Settings")]
     public float activationDistance = 2.5f;
     public float openHeight = 1.5f;
@@ -18,6 +23,10 @@ public class ProximityDoor : MonoBehaviour
 
     private Vector3 closedPosition2;
     private Vector3 openPosition2;
+
+    private bool doorIsOpen = false;
+    private bool slideSoundPlayed = false;
+    private bool latchSoundPlayed = false;
 
     private void Start()
     {
@@ -69,11 +78,38 @@ public class ProximityDoor : MonoBehaviour
         {
             target1 = openPosition1;
             target2 = openPosition2;
+
+            // Door has just started opening
+            if (!doorIsOpen)
+            {
+                doorIsOpen = true;
+                slideSoundPlayed = false;
+                latchSoundPlayed = false;
+            }
         }
         else
         {
             target1 = closedPosition1;
             target2 = closedPosition2;
+
+            // Door has closed
+            if (doorIsOpen)
+            {
+                doorIsOpen = false;
+                slideSoundPlayed = false;
+                latchSoundPlayed = false;
+            }
+        }
+
+        // Play sliding sound once when opening
+        if (playerIsNear && !slideSoundPlayed)
+        {
+            if (doorAudioSource != null && doorSlideSound != null)
+            {
+                doorAudioSource.PlayOneShot(doorSlideSound);
+            }
+
+            slideSoundPlayed = true;
         }
 
         // Move Door 1
@@ -89,5 +125,29 @@ public class ProximityDoor : MonoBehaviour
             target2,
             openSpeed * Time.deltaTime
         );
+
+        // Check whether door has reached the open position
+        if (playerIsNear && !latchSoundPlayed)
+        {
+            float distance1 = Vector3.Distance(
+                doorTop.localPosition,
+                openPosition1
+            );
+
+            float distance2 = Vector3.Distance(
+                doorTop2.localPosition,
+                openPosition2
+            );
+
+            if (distance1 < 0.01f && distance2 < 0.01f)
+            {
+                if (doorAudioSource != null && doorLatchSound != null)
+                {
+                    doorAudioSource.PlayOneShot(doorLatchSound);
+                }
+
+                latchSoundPlayed = true;
+            }
+        }
     }
 }
