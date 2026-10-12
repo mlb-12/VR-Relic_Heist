@@ -4,7 +4,10 @@ public class TutorialManager : MonoBehaviour
 {
     [Header("Tutorial UI")]
     public GameObject missionPanel;
-    public GameObject movementText;
+    public GameObject movementPanel;
+
+    [Header("Movement Detection")]
+    public float movementThreshold = 0.5f;
 
     private Vector3 startingPosition;
     private bool movementTutorialStarted = false;
@@ -12,25 +15,23 @@ public class TutorialManager : MonoBehaviour
 
     private void Start()
     {
-        // Show mission
+        // Show the mission panel first
         if (missionPanel != null)
             missionPanel.SetActive(true);
 
-        // Hide movement tutorial until mission is confirmed
-        if (movementText != null)
-            movementText.SetActive(false);
+        // Keep movement tutorial hidden initially
+        if (movementPanel != null)
+            movementPanel.SetActive(false);
 
-        // Unlock mouse so the player can click CONFIRM
+        // Allow clicking the Confirm button
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        // Remember player's starting position
+        // Record the player's starting position
         GameObject player = GameObject.FindGameObjectWithTag("Player");
 
         if (player != null)
-        {
             startingPosition = player.transform.position;
-        }
     }
 
     private void Update()
@@ -48,7 +49,8 @@ public class TutorialManager : MonoBehaviour
             startingPosition
         );
 
-        if (distanceMoved > 0.5f)
+        // Automatically finish when the player moves
+        if (distanceMoved >= movementThreshold)
         {
             FinishMovementTutorial();
         }
@@ -58,26 +60,42 @@ public class TutorialManager : MonoBehaviour
     {
         Debug.Log("MISSION CONFIRMED");
 
-        // Hide mission
         if (missionPanel != null)
             missionPanel.SetActive(false);
 
-        // Start movement tutorial
+        // Record the starting position when movement tutorial begins
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        if (player != null)
+            startingPosition = player.transform.position;
+
+        movementTutorialFinished = false;
         movementTutorialStarted = true;
 
-        if (movementText != null)
-            movementText.SetActive(true);
+        if (movementPanel != null)
+            movementPanel.SetActive(true);
 
-        // Return control to FPS player
+        // Restore player control
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
+    public void ContinueMovementTutorial()
+    {
+        FinishMovementTutorial();
+    }
+
     private void FinishMovementTutorial()
     {
-        movementTutorialFinished = true;
+        if (movementTutorialFinished)
+            return;
 
-        if (movementText != null)
-            movementText.SetActive(false);
+        movementTutorialFinished = true;
+        movementTutorialStarted = false;
+
+        if (movementPanel != null)
+            movementPanel.SetActive(false);
+
+        Debug.Log("MOVEMENT TUTORIAL COMPLETED");
     }
 }
