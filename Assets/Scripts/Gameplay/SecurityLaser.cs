@@ -1,5 +1,5 @@
 using UnityEngine;
-
+[ExecuteAlways]
 public class SecurityLaser : MonoBehaviour
 {
     [Header("Laser Points")]
