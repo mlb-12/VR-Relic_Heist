@@ -1272,6 +1272,82 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1418957007335967777, guid: ffd39571c14682942b10081c3295091c, type: 3}
   m_PrefabInstance: {fileID: 118845222}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &127390237
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1908163805}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 17.370405
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 17.370405
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 17.370405
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.297
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.85525
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.043
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_Name
+      value: Relic_Fragment_A
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 630921797}
+  m_SourcePrefab: {fileID: 100100000, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
 --- !u!1001 &128903233
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3312,7 +3388,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26beae2886cce614ba3716ab6733ed90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExtractionPoint
-  relic: {fileID: 1926310588}
+  relic: {fileID: 630921797}
   completePanel: {fileID: 2049529110}
   finalScoreText: {fileID: 2137253363}
 --- !u!65 &393369688
@@ -5638,6 +5714,32 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1209767709158601417, guid: 10a3779e5a6dba14c80e8ae762c9a3ac, type: 3}
   m_PrefabInstance: {fileID: 613155679}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &630921793 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+  m_PrefabInstance: {fileID: 127390237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &630921794 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1cb41561d54fe4c4ba85d34f9a37f837, type: 3}
+  m_PrefabInstance: {fileID: 127390237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &630921797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630921793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4589fd16669e3bf4daeccd61941cb37c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RelicInteraction
+  player: {fileID: 682955780}
+  interactionDistance: 2
+  relicAcquiredSound: {fileID: 8300000, guid: 16ea600550be9f049ace33782ef50e16, type: 3}
+  relicSoundVolume: 0.8
 --- !u!1 &636451304 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8468853385814568284, guid: 16f915d1f07f10f4dad53e9e66e98afa, type: 3}
@@ -8843,6 +8945,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5310987945992461779, guid: 16f915d1f07f10f4dad53e9e66e98afa, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1926310592}
+    - targetCorrespondingSourceObject: {fileID: 5310987945992461779, guid: 16f915d1f07f10f4dad53e9e66e98afa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 630921794}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6938287405400794488, guid: 16f915d1f07f10f4dad53e9e66e98afa, type: 3}
       insertIndex: -1
@@ -18177,7 +18282,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d63ae48851a639945a052914753bf41c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RelicDrawer
-  relic: {fileID: 1926310587}
+  relic: {fileID: 630921793}
 --- !u!65 &1908163810 stripped
 BoxCollider:
   m_CorrespondingSourceObject: {fileID: 1472436076181800012, guid: 16f915d1f07f10f4dad53e9e66e98afa, type: 3}
