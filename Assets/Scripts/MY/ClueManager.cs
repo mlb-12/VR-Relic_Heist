@@ -14,6 +14,9 @@ public class ClueManager : MonoBehaviour
     [Header("UI")]
     public TMP_Text clueText;
 
+    [Header("Optional: the panel that holds the clue text. Shown only while a clue is showing.")]
+    public GameObject clueFrame;
+
     [Header("Ticked = a clue shows only while standing at its spot. Unticked = it stays on screen.")]
     public bool hideClueWhenLeavingSpot = true;
 
@@ -62,5 +65,6 @@ public class ClueManager : MonoBehaviour
     void SetText(string text)
     {
         if (clueText != null) clueText.text = text;
+        if (clueFrame != null) clueFrame.SetActive(!string.IsNullOrEmpty(text));
     }
 }
