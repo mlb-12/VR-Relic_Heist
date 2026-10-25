@@ -2218,6 +2218,18 @@ PrefabInstance:
       propertyPath: m_text
       value: Extraction successful. The relic is secured.
       objectReference: {fileID: 0}
+    - target: {fileID: 4778090347104546882, guid: d260a1688aa51f146a3afcc5681e41e8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 393369687}
+    - target: {fileID: 4778090347104546882, guid: d260a1688aa51f146a3afcc5681e41e8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadNextLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 4778090347104546882, guid: d260a1688aa51f146a3afcc5681e41e8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ExtractionPoint, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 5013425165818710069, guid: d260a1688aa51f146a3afcc5681e41e8, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -277
@@ -3391,6 +3403,7 @@ MonoBehaviour:
   relic: {fileID: 630921797}
   completePanel: {fileID: 2049529110}
   finalScoreText: {fileID: 2137253363}
+  nextLevelName: level2
 --- !u!65 &393369688
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12900,6 +12913,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2177764987426925310, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
+      propertyPath: m_text
+      value: "SIGNAL SOURCE : \nLOOK NEAR THE VASE"
+      objectReference: {fileID: 0}
     - target: {fileID: 2388393360443315401, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -15246,7 +15263,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: a5fde12e27b1441468fbf3e084cbe453, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.5
+  m_Volume: 0.15
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -18913,7 +18930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51dd749e357db0049acfb29e990ec62e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameTimer
-  startingTime: 120
+  startingTime: 300
   timerText: {fileID: 933054091}
   scoreText: {fileID: 1527765173}
   failedPanel: {fileID: 44146194}
