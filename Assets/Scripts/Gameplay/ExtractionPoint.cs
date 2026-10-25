@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class ExtractionPoint : MonoBehaviour
@@ -11,6 +12,9 @@ public class ExtractionPoint : MonoBehaviour
 
     [Header("Final Score UI")]
     public TextMeshProUGUI finalScoreText;
+
+    [Header("Next Level")]
+    public string nextLevelName = "Level2";
 
     private bool levelComplete = false;
 
@@ -48,11 +52,9 @@ public class ExtractionPoint : MonoBehaviour
 
         if (gameTimer != null)
         {
-            // Get final score BEFORE stopping timer
             int finalScore =
                 Mathf.CeilToInt(gameTimer.GetRemainingTime());
 
-            // Display final score
             if (finalScoreText != null)
             {
                 finalScoreText.text = "SCORE: " + finalScore;
@@ -62,7 +64,6 @@ public class ExtractionPoint : MonoBehaviour
                 Debug.LogWarning("Final Score Text is not assigned!");
             }
 
-            // Stop timer
             gameTimer.StopTimer();
         }
         else
@@ -70,7 +71,6 @@ public class ExtractionPoint : MonoBehaviour
             Debug.LogError("GAME TIMER NOT FOUND!");
         }
 
-        // Show complete panel
         if (completePanel != null)
         {
             completePanel.SetActive(true);
@@ -80,4 +80,16 @@ public class ExtractionPoint : MonoBehaviour
             Debug.LogError("COMPLETE PANEL NOT ASSIGNED!");
         }
     }
+
+    public void LoadNextLevel()
+    {
+        if (string.IsNullOrEmpty(nextLevelName))
+        {
+            Debug.LogError("Next level name is empty!");
+            return;
+        }
+
+        SceneManager.LoadScene(nextLevelName);
+    }
 }
+
