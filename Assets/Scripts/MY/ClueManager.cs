@@ -30,8 +30,10 @@ public class ClueManager : MonoBehaviour
 
     void Start()
     {
-        if (relic != null) relic.SetActive(false);
-        SetText(startMessage);
+        if (relic != null)
+            relic.SetActive(false);
+
+        SetText("");
     }
 
     public void EnterSpot(int spotIndex)
@@ -61,7 +63,10 @@ public class ClueManager : MonoBehaviour
             SetText("");
         }
     }
-
+    public void ShowStartMessage()
+    {
+        SetText(startMessage);
+    }
     void SetText(string text)
     {
         if (clueText != null) clueText.text = text;
