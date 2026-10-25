@@ -1,0 +1,7 @@
+This asset uses Time Ghost: Environment by Unity Technologies (https://assetstore.unity.com/packages/essentials/tutorial-projects/time-ghost-environment-298911).
+Licensed under the Standard Unity Asset Store EULA. https://unity3d.com/legal/as_terms
+
+This asset uses Starter Assets - ThirdPerson
+Licensed under Unity Companion License
+
+

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d790554d570a65e4caa92feee7c68728
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 338076
+  packageName: 'Time Ghost: Environment - URP Conversion'
+  packageVersion: 1.0
+  assetPath: Assets/Kimede/Time Ghost URP Conversion/Others/Texture/Skybox.mat
+  uploadId: 820532
