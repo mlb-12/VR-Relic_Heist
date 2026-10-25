@@ -12781,14 +12781,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1869626323}
     m_Modifications:
-    - target: {fileID: 740719884209112427, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 740719884209112427, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1434306629849107534, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -12820,18 +12812,6 @@ PrefabInstance:
     - target: {fileID: 1434306629849107534, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
       propertyPath: m_SizeDelta.y
       value: 360
-      objectReference: {fileID: 0}
-    - target: {fileID: 1434306629849107534, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.08247266
-      objectReference: {fileID: 0}
-    - target: {fileID: 1434306629849107534, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.07318265
-      objectReference: {fileID: 0}
-    - target: {fileID: 1434306629849107534, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.076200165
       objectReference: {fileID: 0}
     - target: {fileID: 1434306629849107534, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12881,117 +12861,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1490592627243291696, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1490592627243291696, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1743489930752704853, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1743489930752704853, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029539711520446571, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2029539711520446571, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2143472940974981459, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2143472940974981459, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2177764987426925310, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_text
-      value: "SIGNAL SOURCE : \nLOOK NEAR THE VASE"
-      objectReference: {fileID: 0}
-    - target: {fileID: 2388393360443315401, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2388393360443315401, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3172565628881850939, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3172565628881850939, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3192595734407777381, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3192595734407777381, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3976642569122910442, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3976642569122910442, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4265925009996767694, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_CullTransparentMesh
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6509466376227983087, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
       propertyPath: m_Name
       value: TVHintPanel
-      objectReference: {fileID: 0}
-    - target: {fileID: 6509466376227983087, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6509466376227983087, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6509466376227983087, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7343799086673346713, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7343799086673346713, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7388468111017498596, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7388468111017498596, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7586091023556782202, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7586091023556782202, guid: ff5687ca112261d4cacbb5b79853beab, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13010,6 +12882,7 @@ GameObject:
   - component: {fileID: 1379843605}
   - component: {fileID: 1379843604}
   - component: {fileID: 1379843603}
+  - component: {fileID: 1379843606}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -13148,7 +13021,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1379843601}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &1379843605
 Camera:
   m_ObjectHideFlags: 0
@@ -13200,6 +13073,50 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &1379843606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1379843601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1001 &1384269358
 PrefabInstance:
   m_ObjectHideFlags: 0

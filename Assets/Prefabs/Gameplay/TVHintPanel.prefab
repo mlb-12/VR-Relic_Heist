@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2823859595592745709}
   - component: {fileID: 870721497534955874}
   - component: {fileID: 1378426991815746984}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Corner_TopLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,7 +86,7 @@ GameObject:
   - component: {fileID: 6095075123317226621}
   - component: {fileID: 9066387714089142921}
   - component: {fileID: 8266749127431256566}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -223,7 +223,7 @@ GameObject:
   - component: {fileID: 3753288937562716887}
   - component: {fileID: 3321462007362432614}
   - component: {fileID: 952720350984880110}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Corner_TopLeft_V
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -298,7 +298,7 @@ GameObject:
   - component: {fileID: 4630406610975452738}
   - component: {fileID: 5933383594138090512}
   - component: {fileID: 1170899045642768321}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Corner_BottomRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -373,7 +373,7 @@ GameObject:
   - component: {fileID: 7987999429036316341}
   - component: {fileID: 8487724743707283484}
   - component: {fileID: 973699018716641058}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Corner_BottomLeft_V
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -448,7 +448,7 @@ GameObject:
   - component: {fileID: 4364831097420699463}
   - component: {fileID: 5854765868997643828}
   - component: {fileID: 1396128075747429074}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Corner_TopRight_V
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -523,7 +523,7 @@ GameObject:
   - component: {fileID: 8878385510511247291}
   - component: {fileID: 1283801570971643569}
   - component: {fileID: 6827820059172074735}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Corner_TopRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -598,7 +598,7 @@ GameObject:
   - component: {fileID: 9072832747106593746}
   - component: {fileID: 1929777973582494542}
   - component: {fileID: 465775026842576780}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: AlertText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -736,7 +736,7 @@ GameObject:
   - component: {fileID: 2936849796781432678}
   - component: {fileID: 6383678694488674566}
   - component: {fileID: 729686023085642646}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: HeaderDivider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -922,7 +922,7 @@ GameObject:
   - component: {fileID: 4265925009996767694}
   - component: {fileID: 8463663887097990442}
   - component: {fileID: 2824560808209883054}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: TVHintPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -936,9 +936,9 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6509466376227983087}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: -1}
+  m_LocalPosition: {x: 0, y: 0, z: 12.6}
+  m_LocalScale: {x: 0.08247266, y: 0.07318265, z: 0.076200165}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6095075123317226621}
@@ -957,7 +957,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -7.6, y: 12.5}
   m_SizeDelta: {x: 720, y: 360}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4265925009996767694
@@ -1024,7 +1024,7 @@ GameObject:
   - component: {fileID: 9151402659769565818}
   - component: {fileID: 3075786096577772268}
   - component: {fileID: 7414719582637837336}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Corner_BottomRight_V
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1099,7 +1099,7 @@ GameObject:
   - component: {fileID: 8132364705040824002}
   - component: {fileID: 2135368075761646932}
   - component: {fileID: 3115105905781288978}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Corner_BottomLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1174,7 +1174,7 @@ GameObject:
   - component: {fileID: 7257621813325337802}
   - component: {fileID: 7050795320403468997}
   - component: {fileID: 2177764987426925310}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: HintDesc
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1228,7 +1228,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "SIGNAL SOURCE : \nBEYOND THE SECURITY GRID\n\nPROCEED CAREFULLY"
+  m_text: "SIGNAL SOURCE : \nLOOK NEAR THE VASE"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
