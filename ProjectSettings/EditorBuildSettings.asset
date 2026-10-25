@@ -15,6 +15,5 @@ EditorBuildSettings:
     path: Assets/Scenes/level2.unity
     guid: af21ed59e81cccb4fbc57006d3832bb8
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 5d650860c8ed42f43a1529c88af2834c, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 375c8ffffbb2e61489818019dd046c39, type: 2}
