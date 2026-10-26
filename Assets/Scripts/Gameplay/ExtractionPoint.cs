@@ -16,6 +16,9 @@ public class ExtractionPoint : MonoBehaviour
     [Header("Next Level")]
     public string nextLevelName = "Level2";
 
+    [Header("Main Menu")]
+    public string mainMenuSceneName = "MainMenu";
+
     private bool levelComplete = false;
 
     private void OnTriggerEnter(Collider other)
@@ -52,8 +55,9 @@ public class ExtractionPoint : MonoBehaviour
 
         if (gameTimer != null)
         {
-            int finalScore =
-                Mathf.CeilToInt(gameTimer.GetRemainingTime());
+            int finalScore = Mathf.CeilToInt(
+                gameTimer.GetRemainingTime()
+            );
 
             if (finalScoreText != null)
             {
@@ -89,7 +93,20 @@ public class ExtractionPoint : MonoBehaviour
             return;
         }
 
+        Time.timeScale = 1f;
         SceneManager.LoadScene(nextLevelName);
+    }
+
+    public void ReturnToMainMenu()
+    {
+        if (string.IsNullOrEmpty(mainMenuSceneName))
+        {
+            Debug.LogError("Main Menu scene name is empty!");
+            return;
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 }
 
