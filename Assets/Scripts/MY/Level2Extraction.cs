@@ -27,8 +27,6 @@ public class Level2Extraction : MonoBehaviour
         if (relic != null && relic.IsCollected())
         {
             levelCompleted = true;
-            GameTimer timer = FindFirstObjectByType<GameTimer>();
-            if (timer != null) timer.StopTimer();
 
             if (completePanel != null)
             {
