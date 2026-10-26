@@ -1156,9 +1156,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: TutorialManager, Assembly-CSharp
-        m_MethodName: ConfirmMission
+      - m_Target: {fileID: 393369687}
+        m_TargetAssemblyTypeName: ExtractionPoint, Assembly-CSharp
+        m_MethodName: ReturnToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2491,6 +2491,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2242876248808109889, guid: ddfc1292959bce64f8c5c758157712f1, type: 3}
   m_PrefabInstance: {fileID: 852569133}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &228316320
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.239196
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 8.568916
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 38.41345
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
+      propertyPath: m_Name
+      value: Relic_Assembly_with_Relic
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9ab076349700b8d4a9db070ee15825f1, type: 3}
 --- !u!1001 &232591292
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3277,6 +3334,7 @@ MonoBehaviour:
   completePanel: {fileID: 2049529110}
   finalScoreText: {fileID: 2137253363}
   nextLevelName: level2
+  mainMenuSceneName: MainMenu
 --- !u!65 &393369688
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21182,3 +21240,4 @@ SceneRoots:
   - {fileID: 2090643899}
   - {fileID: 989261220}
   - {fileID: 1713721793}
+  - {fileID: 228316320}
