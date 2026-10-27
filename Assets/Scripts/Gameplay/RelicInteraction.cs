@@ -17,9 +17,12 @@ public class RelicInteraction : MonoBehaviour
     [Header("Relic Audio")]
     public AudioClip relicAcquiredSound;
     public float relicSoundVolume = 0.8f;
-
+    [Header("Camera Effect")]
+    public CameraShake cameraShake;
+    [Header("Drawer")]
+    public RelicDrawer relicDrawer;
     private bool collected = false;
-
+    private RelicPickupAnimation pickupAnimation;
     public bool IsCollected()
     {
         return collected;
@@ -27,12 +30,26 @@ public class RelicInteraction : MonoBehaviour
 
     private void Start()
     {
+        pickupAnimation = GetComponent<RelicPickupAnimation>();
+
+        if (relicDrawer == null)
+        {
+            relicDrawer = GetComponentInParent<RelicDrawer>();
+        }
+
         SetPromptVisible(false);
     }
 
     private void Update()
     {
         if (collected || player == null)
+        {
+            SetPromptVisible(false);
+            return;
+        }
+
+        // Do not allow retrieval until the drawer reveals the relic.
+        if (relicDrawer == null || !relicDrawer.IsRevealed())
         {
             SetPromptVisible(false);
             return;
@@ -74,11 +91,47 @@ public class RelicInteraction : MonoBehaviour
     private void CollectRelic()
     {
         collected = true;
+        GameTimer gameTimer = FindFirstObjectByType<GameTimer>();
 
+        if (gameTimer != null)
+        {
+            gameTimer.RegisterRelicRetrieved();
+        }
+        if (cameraShake != null)
+        {
+            cameraShake.Shake();
+        }
         SetPromptVisible(false);
 
-        Debug.Log("RELIC ACQUIRED!");
+        Debug.Log("RELIC ACQUIRED! SECURITY LOCKDOWN INITIATED!");
 
+        // Trigger security lockdown
+        LightFlickers lightFlickers =
+            FindFirstObjectByType<LightFlickers>();
+
+        if (lightFlickers != null)
+        {
+            lightFlickers.TriggerLockdown();
+        }
+
+        else
+        {
+            Debug.LogWarning("LightFlickers script not found!");
+        }
+        // Show the Security Breach image
+        SecurityWarning securityWarning =
+            FindFirstObjectByType<SecurityWarning>();
+
+        if (securityWarning != null)
+        {
+            securityWarning.ShowWarning();
+        }
+        else
+        {
+            Debug.LogWarning(
+                "SecurityWarning component not found!"
+            );
+        }
         if (relicAcquiredSound != null)
         {
             AudioSource.PlayClipAtPoint(
@@ -88,7 +141,14 @@ public class RelicInteraction : MonoBehaviour
             );
         }
 
-        gameObject.SetActive(false);
+        if (pickupAnimation != null)
+        {
+            pickupAnimation.PlayPickupAnimation();
+        }
+        else
+        {
+            gameObject.SetActive(false);
+        }
     }
 
     private void OnDisable()

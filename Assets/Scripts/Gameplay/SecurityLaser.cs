@@ -94,12 +94,13 @@ public class SecurityLaser : MonoBehaviour
 
     playerInside = true;
 
-    if (gameTimer != null)
-    {
-        gameTimer.ReduceTime(timePenalty);
-    }
+        if (gameTimer != null)
+        {
+            gameTimer.ReduceTime(timePenalty);
+            gameTimer.RegisterLaserHit();
+        }
 
-    if (hitSound != null)
+        if (hitSound != null)
     {
         Debug.Log("LASER HIT AUDIO PLAYING");
 
