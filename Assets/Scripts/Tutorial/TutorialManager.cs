@@ -15,20 +15,20 @@ public class TutorialManager : MonoBehaviour
 
     private void Start()
     {
-        // Show the mission panel first
+        // Show the mission panel first.
         if (missionPanel != null)
             missionPanel.SetActive(true);
 
-        // Keep movement tutorial hidden initially
+        // Keep movement tutorial hidden initially.
         if (movementPanel != null)
             movementPanel.SetActive(false);
 
-        // Allow clicking the Confirm button
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        // Allow the player to click Confirm.
+        UnlockCursor();
 
-        // Record the player's starting position
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        // Record the player's starting position.
+        GameObject player =
+            GameObject.FindGameObjectWithTag("Player");
 
         if (player != null)
             startingPosition = player.transform.position;
@@ -39,7 +39,8 @@ public class TutorialManager : MonoBehaviour
         if (!movementTutorialStarted || movementTutorialFinished)
             return;
 
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        GameObject player =
+            GameObject.FindGameObjectWithTag("Player");
 
         if (player == null)
             return;
@@ -49,7 +50,7 @@ public class TutorialManager : MonoBehaviour
             startingPosition
         );
 
-        // Automatically finish when the player moves
+        // Finish the tutorial when the player moves.
         if (distanceMoved >= movementThreshold)
         {
             FinishMovementTutorial();
@@ -63,8 +64,8 @@ public class TutorialManager : MonoBehaviour
         if (missionPanel != null)
             missionPanel.SetActive(false);
 
-        // Record the starting position when movement tutorial begins
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        GameObject player =
+            GameObject.FindGameObjectWithTag("Player");
 
         if (player != null)
             startingPosition = player.transform.position;
@@ -75,9 +76,8 @@ public class TutorialManager : MonoBehaviour
         if (movementPanel != null)
             movementPanel.SetActive(true);
 
-        // Keep the cursor visible while testing the tutorial
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        // Lock the cursor for PC gameplay.
+        LockCursor();
     }
 
     public void ContinueMovementTutorial()
@@ -96,6 +96,37 @@ public class TutorialManager : MonoBehaviour
         if (movementPanel != null)
             movementPanel.SetActive(false);
 
+        LockCursor();
+
         Debug.Log("MOVEMENT TUTORIAL COMPLETED");
     }
+
+    private void LockCursor()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    private void UnlockCursor()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+            return;
+
+        // Restore the appropriate cursor state when returning to the game.
+        if (missionPanel != null && missionPanel.activeInHierarchy)
+        {
+            UnlockCursor();
+        }
+        else
+        {
+            LockCursor();
+        }
+    }
 }
+
