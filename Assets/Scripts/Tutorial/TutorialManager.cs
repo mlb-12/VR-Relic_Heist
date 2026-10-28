@@ -75,9 +75,9 @@ public class TutorialManager : MonoBehaviour
         if (movementPanel != null)
             movementPanel.SetActive(true);
 
-        // Restore player control
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        // Keep the cursor visible while testing the tutorial
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     public void ContinueMovementTutorial()
