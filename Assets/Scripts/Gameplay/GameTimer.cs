@@ -18,7 +18,20 @@ public class GameTimer : MonoBehaviour
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI highScoreText;
     public GameObject failedPanel;
+    public int TimeTaken =>
+    Mathf.CeilToInt(startingTime - currentTime);
 
+    public int TimeRemaining =>
+        Mathf.CeilToInt(currentTime);
+
+    public int RelicBonusEarned =>
+        relicRetrieved ? relicBonus : 0;
+
+    public int TimeBonusEarned =>
+        Mathf.CeilToInt(currentTime) * pointsPerSecondRemaining;
+
+    public int LaserPenaltyTotal =>
+        laserHits * laserHitPenalty;
     private float currentTime;
     private bool timerRunning = false;
     private bool levelEnded = false;
@@ -45,6 +58,7 @@ public class GameTimer : MonoBehaviour
 
     void Update()
     {
+        Debug.Log("Time scale: " + Time.timeScale);
         if (!timerRunning)
             return;
 

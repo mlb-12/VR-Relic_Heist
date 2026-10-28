@@ -13,6 +13,9 @@ public class ExtractionPoint : MonoBehaviour
     [Header("Final Score UI")]
     public TextMeshProUGUI finalScoreText;
 
+    [Header("Extraction Effects")]
+    public ExtractionEffects extractionEffects;
+
     [Header("Next Level")]
     public string nextLevelName = "Level2";
 
@@ -21,12 +24,38 @@ public class ExtractionPoint : MonoBehaviour
 
     private bool levelComplete = false;
 
+    private void Start()
+    {
+        // Keep the completion panel hidden when the level starts.
+        if (completePanel != null)
+        {
+            completePanel.SetActive(false);
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("Player"))
+        TryCompleteLevel(other);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        // Also check while the player remains on the platform.
+        // This helps if the player lands before collecting the relic.
+        TryCompleteLevel(other);
+    }
+
+    private void TryCompleteLevel(Collider other)
+    {
+        if (levelComplete)
             return;
 
-        if (levelComplete)
+        // Detect the Player tag on the collider or its root.
+        bool isPlayer =
+            other.CompareTag("Player") ||
+            other.transform.root.CompareTag("Player");
+
+        if (!isPlayer)
             return;
 
         if (relic == null)
@@ -35,24 +64,33 @@ public class ExtractionPoint : MonoBehaviour
             return;
         }
 
-        if (relic.IsCollected())
-        {
-            CompleteLevel();
-        }
-        else
-        {
-            Debug.Log("You need to collect the relic first!");
-        }
+        if (!relic.IsCollected())
+            return;
+
+        CompleteLevel();
     }
 
     private void CompleteLevel()
     {
-        levelComplete = true;
+        if (levelComplete)
+            return;
 
+        levelComplete = true;
 
         Debug.Log("LEVEL 1 COMPLETE! RELIC SECURED!");
 
-        // Stop the security alarm
+        // Activate the extraction effect.
+        if (extractionEffects != null)
+        {
+            extractionEffects.ActivateExtraction();
+        }
+        else
+        {
+            Debug.LogWarning(
+                "ExtractionEffects is not assigned!");
+        }
+
+        // Stop the security alarm and emergency effects.
         LightFlickers lightFlickers =
             FindFirstObjectByType<LightFlickers>();
 
@@ -61,36 +99,43 @@ public class ExtractionPoint : MonoBehaviour
             lightFlickers.StopSecurityAlarm();
         }
 
-        GameTimer gameTimer = FindFirstObjectByType<GameTimer>();
+        // Finalize the score and update the saved high score.
+        GameTimer gameTimer =
+            FindFirstObjectByType<GameTimer>();
 
-if (gameTimer != null)
-{
-    gameTimer.CompleteLevel();
+        if (gameTimer != null)
+        {
+            gameTimer.CompleteLevel();
 
-    if (finalScoreText != null)
-    {
-        finalScoreText.text =
-            "FINAL SCORE: " + gameTimer.FinalScore +
-            "\nHIGH SCORE: " +
-            PlayerPrefs.GetInt("VRRelicHeist_Level1_HighScore", 0);
-    }
-    else
-    {
-        Debug.LogWarning("Final Score Text is not assigned!");
-    }
-}
-else
-{
-    Debug.LogError("GAME TIMER NOT FOUND!");
-}
+            if (finalScoreText != null)
+            {
+                int highScore = PlayerPrefs.GetInt(
+                    "VRRelicHeist_Level1_HighScore", 0);
 
+                finalScoreText.text =
+                    "FINAL SCORE: " + gameTimer.FinalScore +
+                    "\nHIGH SCORE: " + highScore;
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "Final Score Text is not assigned!");
+            }
+        }
+        else
+        {
+            Debug.LogError("GAME TIMER NOT FOUND!");
+        }
+
+        // Display the completion panel.
         if (completePanel != null)
         {
             completePanel.SetActive(true);
         }
         else
         {
-            Debug.LogError("COMPLETE PANEL NOT ASSIGNED!");
+            Debug.LogError(
+                "COMPLETE PANEL NOT ASSIGNED!");
         }
     }
 
@@ -118,4 +163,3 @@ else
         SceneManager.LoadScene(mainMenuSceneName);
     }
 }
-
