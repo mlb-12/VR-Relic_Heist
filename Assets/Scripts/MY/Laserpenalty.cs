@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class Laserpenalty : MonoBehaviour
@@ -16,25 +17,22 @@ public class Laserpenalty : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Laser touched: " + other.name);
-
         if (!other.CompareTag("Player") &&
             !other.transform.root.CompareTag("Player"))
-        {
-            Debug.Log("The touching object is not tagged Player.");
             return;
-        }
 
         if (timer == null)
             timer = FindFirstObjectByType<LevelTimer>();
 
         if (timer == null)
         {
-            Debug.LogError("No LevelTimer found!");
+            Debug.LogError("LevelTimer not found!");
             return;
         }
 
+        timer.RegisterLaserHit();
         timer.ReduceTime(timePenalty);
-        Debug.Log("PENALTY APPLIED: 5 seconds!");
+
+        Debug.Log("LASER HIT: -5 seconds and -100 points");
     }
 }
