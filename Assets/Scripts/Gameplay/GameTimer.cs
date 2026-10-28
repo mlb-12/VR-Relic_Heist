@@ -6,13 +6,31 @@ public class GameTimer : MonoBehaviour
     [Header("Timer Settings")]
     public float startingTime = 60f;
 
+
+[Header("Scoring")]
+    public int completionBonus = 500;
+    public int relicBonus = 500;
+    public int pointsPerSecondRemaining = 10;
+    public int laserHitPenalty = 100;
+
     [Header("UI")]
     public TextMeshProUGUI timerText;
     public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI highScoreText;
     public GameObject failedPanel;
 
     private float currentTime;
     private bool timerRunning = false;
+    private bool levelEnded = false;
+    private bool relicRetrieved = false;
+    private int laserHits = 0;
+    private int finalScore = 0;
+
+    private const string HighScoreKey = "VRRelicHeist_Level1_HighScore";
+
+    public int FinalScore => finalScore;
+    public int LaserHits => laserHits;
+    public bool IsTimerRunning => timerRunning;
 
     void Start()
     {
@@ -20,12 +38,13 @@ public class GameTimer : MonoBehaviour
         timerRunning = true;
 
         UpdateTimerUI();
+        UpdateHighScoreUI();
+
+        Debug.Log("LEVEL STARTED | Starting time: " + startingTime);
     }
 
     void Update()
     {
-        // IMPORTANT:
-        // If timer is stopped, do absolutely nothing.
         if (!timerRunning)
             return;
 
@@ -37,7 +56,6 @@ public class GameTimer : MonoBehaviour
             timerRunning = false;
 
             UpdateTimerUI();
-
             TimerFinished();
             return;
         }
@@ -53,24 +71,151 @@ public class GameTimer : MonoBehaviour
             timerText.text = "TIME: " + seconds;
 
         if (scoreText != null)
-            scoreText.text = "SCORE: " + seconds;
+        {
+            scoreText.text = levelEnded
+                ? "SCORE: " + finalScore
+                : "SCORE: " + CalculateCurrentScore();
+        }
+    }
+
+    int CalculateCurrentScore()
+    {
+        int timeBonus = Mathf.CeilToInt(currentTime) *
+                        pointsPerSecondRemaining;
+
+        int score = timeBonus;
+
+        if (relicRetrieved)
+            score += relicBonus;
+
+        score -= laserHits * laserHitPenalty;
+
+        return Mathf.Max(0, score);
+    }
+
+    public void RegisterRelicRetrieved()
+    {
+        if (levelEnded || relicRetrieved)
+            return;
+
+        relicRetrieved = true;
+
+        Debug.Log("SCORING | Relic retrieved: +" + relicBonus);
+
+        UpdateTimerUI();
+    }
+
+    public void RegisterLaserHit()
+    {
+        if (levelEnded || !timerRunning)
+            return;
+
+        laserHits++;
+
+        Debug.Log(
+            "SCORING | Laser hit #" + laserHits +
+            " | Penalty: -" + laserHitPenalty
+        );
+
+        UpdateTimerUI();
     }
 
     void TimerFinished()
     {
+        if (levelEnded)
+            return;
+
+        levelEnded = true;
+        finalScore = CalculateCurrentScore();
+
         Debug.Log("MISSION FAILED - TIME RAN OUT!");
+        LogFinalScore(false);
+        SaveHighScore();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
         if (failedPanel != null)
             failedPanel.SetActive(true);
+
+        UpdateTimerUI();
+        UpdateHighScoreUI();
+    }
+
+    public void CompleteLevel()
+    {
+        if (levelEnded)
+            return;
+
+        levelEnded = true;
+        timerRunning = false;
+
+        int timeBonus = Mathf.CeilToInt(currentTime) *
+                        pointsPerSecondRemaining;
+
+        finalScore = Mathf.Max(
+            0,
+            completionBonus +
+            (relicRetrieved ? relicBonus : 0) +
+            timeBonus -
+            (laserHits * laserHitPenalty)
+        );
+
+        Debug.Log("MISSION COMPLETED!");
+        LogFinalScore(true);
+        SaveHighScore();
+
+        UpdateTimerUI();
+        UpdateHighScoreUI();
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    void LogFinalScore(bool completed)
+    {
+        Debug.Log("========== MISSION SCORE ==========");
+        Debug.Log("Result: " + (completed ? "COMPLETED" : "FAILED"));
+        Debug.Log("Time taken: " +
+                  Mathf.CeilToInt(startingTime - currentTime) + " seconds");
+        Debug.Log("Time remaining: " +
+                  Mathf.CeilToInt(currentTime) + " seconds");
+        Debug.Log("Relic retrieved: " + relicRetrieved);
+        Debug.Log("Laser hits: " + laserHits);
+        Debug.Log("Final score: " + finalScore);
+        Debug.Log("===================================");
+    }
+
+    void SaveHighScore()
+    {
+        int previousHighScore = PlayerPrefs.GetInt(HighScoreKey, 0);
+
+        if (finalScore > previousHighScore)
+        {
+            PlayerPrefs.SetInt(HighScoreKey, finalScore);
+            PlayerPrefs.Save();
+
+            Debug.Log("NEW HIGH SCORE! " + finalScore);
+        }
+        else
+        {
+            Debug.Log("HIGH SCORE REMAINS: " + previousHighScore);
+        }
+    }
+
+    void UpdateHighScoreUI()
+    {
+        if (highScoreText != null)
+        {
+            highScoreText.text =
+                "HIGH SCORE: " +
+                PlayerPrefs.GetInt(HighScoreKey, 0);
+        }
     }
 
     public void ReduceTime(float amount)
     {
-        // Don't allow penalties after the level has ended
-        if (!timerRunning)
+        if (!timerRunning || levelEnded)
             return;
 
         currentTime -= amount;
@@ -81,7 +226,6 @@ public class GameTimer : MonoBehaviour
             timerRunning = false;
 
             UpdateTimerUI();
-
             TimerFinished();
             return;
         }
@@ -96,14 +240,17 @@ public class GameTimer : MonoBehaviour
 
     public void StopTimer()
     {
-        Debug.Log("TIMER STOPPED");
+        if (!timerRunning)
+            return;
 
         timerRunning = false;
-
-        // Update one final time so the final score stays visible
         UpdateTimerUI();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        Debug.Log("TIMER STOPPED");
     }
+
+
 }

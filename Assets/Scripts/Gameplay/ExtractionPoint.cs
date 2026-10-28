@@ -49,31 +49,40 @@ public class ExtractionPoint : MonoBehaviour
     {
         levelComplete = true;
 
+
         Debug.Log("LEVEL 1 COMPLETE! RELIC SECURED!");
+
+        // Stop the security alarm
+        LightFlickers lightFlickers =
+            FindFirstObjectByType<LightFlickers>();
+
+        if (lightFlickers != null)
+        {
+            lightFlickers.StopSecurityAlarm();
+        }
 
         GameTimer gameTimer = FindFirstObjectByType<GameTimer>();
 
-        if (gameTimer != null)
-        {
-            int finalScore = Mathf.CeilToInt(
-                gameTimer.GetRemainingTime()
-            );
+if (gameTimer != null)
+{
+    gameTimer.CompleteLevel();
 
-            if (finalScoreText != null)
-            {
-                finalScoreText.text = "SCORE: " + finalScore;
-            }
-            else
-            {
-                Debug.LogWarning("Final Score Text is not assigned!");
-            }
-
-            gameTimer.StopTimer();
-        }
-        else
-        {
-            Debug.LogError("GAME TIMER NOT FOUND!");
-        }
+    if (finalScoreText != null)
+    {
+        finalScoreText.text =
+            "FINAL SCORE: " + gameTimer.FinalScore +
+            "\nHIGH SCORE: " +
+            PlayerPrefs.GetInt("VRRelicHeist_Level1_HighScore", 0);
+    }
+    else
+    {
+        Debug.LogWarning("Final Score Text is not assigned!");
+    }
+}
+else
+{
+    Debug.LogError("GAME TIMER NOT FOUND!");
+}
 
         if (completePanel != null)
         {
