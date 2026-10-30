@@ -26,3 +26,5 @@ sysinfo.txt
 # Unity Version Control (Plastic SCM)
 .plastic/
 ignore.conf
+# Unity Build Output
+RelicHeist/
